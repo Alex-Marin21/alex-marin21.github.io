@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Marin, software developer in Bucharest</title>
+<meta name="description" content="Systems engineering student in Bucharest. I build full-stack apps in Java, TypeScript and Python. Open to internships.">
+<meta name="theme-color" content="#93cbe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d4146e'/%3E%3Cpath d='M2 13q14 7 28 0v6q-14 7-28 0z' fill='%23ffb0cf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="scene">
+    <div class="fade"><div class="world">
+      <canvas id="picture" width="1600" height="900" role="img" aria-label="A small 3D city by the sea: a cinema, an office tower, a concert stage, a pharmacy, a restaurant and a cardboard parking tower"></canvas>
+      <canvas id="edges" width="1600" height="900" aria-hidden="true"></canvas>
+    </div></div>
+    <nav class="world" aria-label="Projects">
+      <a href="#netflix" style="left:35.0%;top:41.7%">Netflix Clone</a>
+      <a href="#assetmgr" style="left:51.4%;top:43.7%">AssetMgr</a>
+      <a href="#crowdwise" style="left:67.0%;top:72.8%">CrowdWise</a>
+      <a href="#farmacie" style="left:30.4%;top:60.1%">FarmaciePro</a>
+      <a href="#calories" style="left:48.2%;top:66.3%">Daily Calories</a>
+      <a href="#parking" style="left:67.5%;top:50%">Smart parking</a>
+    </nav>
+  </div>
+  <div class="wrap intro">
+    <div>
+      <h1>Alex Marin</h1>
+      <p class="lead">Every building up here is one of my projects. I build full-stack apps in Java, TypeScript and Python. I study systems engineering at Politehnica Bucharest, and I’m open to internships.</p>
+      <p class="links"><a href="https://github.com/Alex-Marin21">GitHub</a> <a href="https://www.linkedin.com/in/alex-marin-587299300">LinkedIn</a></p>
+    </div>
+    <section class="secret" aria-labelledby="secret-title">
+      <h2 id="secret-title">There’s a message hidden in this picture</h2>
+      <p id="message" aria-live="polite">It’s stored in the edges of the trees, roofs and cars. You can’t see it, but your browser can read it.</p>
+      <button id="toggle" type="button" aria-pressed="false">Read the message</button>
+      <form id="own" hidden>
+        <label for="text">Hide your own</label>
+        <div><input id="text" maxlength="200" required autocomplete="off"><button>Hide it</button></div>
+      </form>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="crowdwise" id="crowdwise" aria-labelledby="cw">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="cw">CrowdWise sees the crowd before it forms</h2>
+        <div>
+          <p>CrowdWise predicts how full each zone of a festival will be in the next hour, so visitors can avoid the crowd and organizers can prepare for it.</p>
+          <p>Five of us built it in 24 hours at hackstage.ai. I led the team and worked on the backend, the integration and the Command Center.</p>
+          <p class="links"><a href="https://crowdwise-nibiru.vercel.app/organizator">Open the Command Center</a> <a href="https://crowdwise-nibiru.vercel.app">Open the phone app</a> <a href="https://github.com/Alex-Marin21/CrowdWise">Code</a></p>
+        </div>
+      </div>
+      <div class="screens">
+        <img src="img/crowdwise-command-center.jpg" width="1600" height="900" alt="The Command Center: a 3D park map with how full each zone is, and advice on what to prepare next">
+        <img src="img/crowdwise-phone.jpg" width="450" height="800" alt="The phone app: a map with queue times and a crowd forecast">
+      </div>
+      <div class="split">
+        <table>
+          <caption>Average error, in people per zone</caption>
+          <thead><tr><th scope="col">Forecast</th><th scope="col">If nothing changed</th><th scope="col">CrowdWise</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">15 minutes</th><td>175</td><td>102</td></tr>
+            <tr><th scope="row">30 minutes</th><td>288</td><td>133</td></tr>
+            <tr><th scope="row">60 minutes</th><td>475</td><td>159</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <p>The crowd data is simulated, because no festival in Romania publishes counts per zone. The table shows that the method works, not how accurate it would be in the real park.</p>
+          <p>Built with Python, FastAPI, scikit-learn, React and three.js.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pair" aria-label="More projects">
+    <article id="assetmgr">
+      <div class="shot"><img src="img/assetmgr.jpg" width="1400" height="690" loading="lazy" alt="AssetMgr inventory table with laptops, prices and the person each one is assigned to"></div>
+      <h2>AssetMgr</h2>
+      <p>Keeps track of a company’s laptops and phones: who has what, what’s available and what it’s all worth. Exports to CSV.</p>
+      <p>Java, Spring Boot, PostgreSQL, React and TypeScript.</p>
+      <p class="links"><a href="https://github.com/Alex-Marin21/enterprise-asset-manager">Code</a></p>
+    </article>
+    <article>
+      <div class="shot"><canvas id="detail" width="700" height="440" role="img" aria-label="Close-up of the edges found in the city picture"></canvas></div>
+      <h2>SteganoVideo Vault</h2>
+      <p>The desktop app behind the trick at the top of this page. It hides text in the edges of a video, reads it back and measures how much the picture changed.</p>
+      <p>Python, OpenCV and Matplotlib.</p>
+      <p class="links"><a href="https://github.com/Alex-Marin21/SteganoVideo-Vault">Code</a></p>
+    </article>
+  </section>
+
+  <section class="wrap" aria-labelledby="also">
+    <h2 id="also">Smaller projects</h2>
+    <ul class="list">
+      <li id="calories"><a href="https://github.com/Alex-Marin21/Daily-Nutrition-App">Daily Calories</a><p>Take a photo of a meal and get its calories, protein, carbs and fat.</p><span>JavaScript, Node.js, SQLite</span></li>
+      <li id="farmacie"><a href="https://github.com/Alex-Marin21/Farmacie_BD_Final">FarmaciePro</a><p>Runs a pharmacy’s stock, sales and suppliers, and warns when a medicine is running out.</p><span>Java, JavaFX, MySQL</span></li>
+      <li id="netflix"><a href="https://github.com/Alex-Marin21/Netflix_Clone">Netflix Clone</a><p>Accounts with email activation, an admin page, and titles imported from TvMaze.</p><span>Java, Spring Boot, SQL Server</span></li>
+      <li><a href="https://github.com/Alex-Marin21/Website-Technologies-Scraper">Tech Stack Analyzer</a><p>Tells which technologies a website uses, and shows the proof for each one.</p><span>Python</span></li>
+      <li id="parking"><strong>Smart parking</strong><p>A cardboard parking tower for Hot Wheels cars, with a servo-driven lift and barrier.</p><span>Arduino</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap split">
+    <h2>Have an internship or a project in mind?</h2>
+    <div>
+      <p>I also work closer to the hardware: C and C++, Assembly, and Verilog and VHDL in Vivado.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/alex-marin-587299300">Message me on LinkedIn</a> <a href="https://github.com/Alex-Marin21">See my GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="city.js"></script>
+<script src="stego.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
